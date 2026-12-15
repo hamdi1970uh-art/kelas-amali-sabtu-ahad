@@ -487,7 +487,25 @@ footer {
     flex: 0 0 auto;
   }
 }
-  
+  @media (max-width: 600px) {
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  body {
+    min-height: 100svh !important;
+    height: auto !important;
+    grid-template-rows: auto auto auto !important;
+  }
+
+  .footer-watermark {
+    margin: 8px auto !important;
+    padding: 4px 0 !important;
+  }
+    }
 </style>
 </head>
 
