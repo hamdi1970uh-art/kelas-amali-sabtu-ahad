@@ -432,6 +432,62 @@ footer {
 }
 
 }
+/* FINAL MOBILE LAYOUT FIX */
+@media (max-width: 600px) {
+
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  body {
+    min-height: 100svh !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  header {
+    flex: 0 0 auto;
+  }
+
+  .logo-wrap {
+    width: 130px !important;
+    height: 130px !important;
+    margin: 10px auto 8px !important;
+  }
+
+  .logo-ring {
+    inset: 8px !important;
+  }
+
+  h1 {
+    margin: 8px 0 3px !important;
+  }
+
+  main {
+    flex: 1 0 auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  .player {
+    flex: 0 0 auto !important;
+    width: 94% !important;
+    height: auto !important;
+    min-height: 230px !important;
+    overflow: visible !important;
+    margin: 12px auto 24px !important;
+    padding: 14px 10px 20px !important;
+  }
+
+  footer {
+    flex: 0 0 auto;
+  }
+}
+  
 </style>
 </head>
 
@@ -512,7 +568,8 @@ footer {
       <input id="volume" type="range" min="0" max="1" step="0.01" value="0.75">
     </div>
 
-    
+</section>
+
 </main>
 
 <footer class="footer-watermark">
