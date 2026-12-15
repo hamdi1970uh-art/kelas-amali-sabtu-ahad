@@ -616,7 +616,27 @@ let source = null;
 let spectrumReady = false;
 
 function setupSpectrum() {
-    return false;
+  if (spectrumReady) {
+    return audioContext.resume();
+  }
+
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  audioContext = new AudioContextClass();
+
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 256;
+  analyser.smoothingTimeConstant = 0.8;
+
+  source = audioContext.createMediaElementSource(audio);
+
+  source.connect(analyser);
+  analyser.connect(audioContext.destination);
+
+  spectrumReady = true;
+
+  return audioContext.resume();
 }
 
 function drawSpectrum() {
@@ -680,7 +700,8 @@ button.addEventListener("click", async () => {
   message.textContent = "Menghubungkan siaran...";
 
   try {
-    await audio.play();
+  await setupSpectrum();
+  await audio.play();
   } catch (error) {
     message.textContent = "Siaran gagal diputar. Periksa koneksi.";
     console.error(error);
