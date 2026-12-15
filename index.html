@@ -44,40 +44,40 @@ header {
 }
 
 .logo-wrap {
-  width: 160px;
-  height: 160px;
-  position: relative;
-  margin-top: 40px;
-  margin-left: auto;
-margin-right: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    width: 130px;
+    height: 130px;
+    position: relative;
+    margin: 15px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
+
 .logo {
-  width: 160px;
-  height: 160px;
+  width: 110px;
+  height: 110px;
   object-fit: contain;
   border-radius: 50%;
   border: 3px solid #D4AF37;
   box-shadow: 0 0 16px #D4AF3766;
-}
-.logo-wrap .logo {
-  margin-top: 0;
   position: relative;
   z-index: 2;
 }
 
+
+
 .logo-ring {
   position: absolute;
-  inset: -9px;
+  inset: 2px;
   border: 3px solid transparent;
   border-top-color: #FFD700;
   border-right-color: #D4AF37;
   border-radius: 50%;
-  box-shadow: 0 0 12px #D4AF37;
+  box-shadow: 0 0 8px #D4AF37;
   animation: goldSpin 4s linear infinite;
 }
+
 
 @keyframes goldSpin {
   to {
@@ -355,10 +355,11 @@ footer {
     padding-top: 5px;
   }
 
+  
   .logo {
-    width: 80px !important;
-    height: 80px !important;
-  }
+    width: 110px !important;
+    height: 110px !important;
+}
 
   h1 {
     margin: 3px 0 !important;
@@ -419,10 +420,17 @@ footer {
     font-size: 17px !important;
   }
 
-  .player {
-    margin-top: 8px !important;
-    padding: 8px 9px !important;
-  }
+  
+.player {
+  width: 94% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  margin: 12px auto 24px !important;
+  padding: 14px 10px 20px !important;
+}
+
 }
 </style>
 </head>
