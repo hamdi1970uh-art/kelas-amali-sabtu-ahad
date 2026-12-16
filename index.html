@@ -1079,6 +1079,42 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     guideDialog.hidden = true;
   }
+});// ===== BAGIKAN & INSTAL APLIKASI =====
+const shareApp = document.getElementById("shareApp");
+const installApp = document.getElementById("installApp");
+
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+shareApp.addEventListener("click", async () => {
+  const shareData = {
+    title: "Radio Tabligh Ijtima'iyat",
+    text: "Dengarkan Radio Tabligh Ijtima'iyat Pusat - Al-Fatah Temboro",
+    url: "https://hamdi1970uh-art.github.io/radio-tabligh-ijtima-iyat/"
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {}
+  } else {
+    await navigator.clipboard.writeText(shareData.url);
+    alert("Link aplikasi berhasil disalin.");
+  }
+});
+
+installApp.addEventListener("click", async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  } else {
+    alert("Untuk memasang aplikasi, buka menu Chrome (⋮), lalu pilih Tambahkan ke layar utama atau Instal aplikasi.");
+  }
 });// ===== SERVICE WORKER =====
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
