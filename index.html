@@ -505,7 +505,73 @@ footer {
     text-align: center !important;
   }
 }
-</style>
+/* IKON SAMPING PLAYER */
+.player {
+  position: relative;
+}
+
+.player-side-icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+.side-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #D4AF37;
+  background: #0B3D30;
+  color: #F3D98B;
+  font-size: 22px;
+  cursor: pointer;
+}/* POPUP ABOUT ME */
+.about-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.8);
+}
+
+.about-overlay[hidden] {
+  display: none;
+}
+
+.about-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 25px 20px;
+  border-radius: 22px;
+  background: #F8F7F2;
+  color: #222;
+  text-align: center;
+}
+
+.about-close {
+  float: right;
+  font-size: 25px;
+  border: 0;
+  background: transparent;
+}
+
+.about-name {
+  color: #153F32;
+  font-weight: bold;
+  font-size: 19px;
+}
+
+.about-credit {
+  color: #A27B19;
+  font-size: 22px;
+  font-weight: bold;
+    }</style>
 </head>
 
 <body>
@@ -576,6 +642,10 @@ footer {
   
   <section class="player">
     <div class="status"><span class="dot"></span>LIVE STREAMING</div>
+ <div class="player-side-icons">
+  <button class="side-icon" id="aboutTrigger" aria-label="About Me">ⓘ</button>
+  <button class="side-icon" id="guideTrigger" aria-label="Panduan Aplikasi">📖</button>
+ </div>   
     <canvas id="spectrum"></canvas>
     <button class="play" id="playButton" aria-label="Putar radio">▶</button>
     <div id="message">Tekan tombol untuk mendengarkan</div>
@@ -586,7 +656,20 @@ footer {
     </div>
 
 </section>
-
+<!-- ABOUT ME -->
+<div class="about-overlay" id="aboutDialog" hidden>
+  <div class="about-card">
+    <button class="about-close" id="aboutClose">×</button>
+    <h2>ABOUT ME</h2>
+    <hr>
+    <div class="about-name">RADIO TABLIGH IJTIMA'IYAT</div>
+    <p>Version 1.0.0</p>
+    <p>Created &amp; Designed by</p>
+    <p class="about-credit">@𝒊𝒕'𝒔𝑩𝑹'𝒔</p>
+    <hr>
+    <p>Copyright © 2026<br>All Rights Reserved</p>
+  </div>
+</div>
 </main>
 
 <footer class="footer-watermark">
@@ -797,6 +880,29 @@ function loadPrayerLocation() {
 }
 
 loadPrayerLocation();
-    </script>
+    // ===== ABOUT ME =====
+const aboutTrigger = document.getElementById("aboutTrigger");
+const aboutDialog = document.getElementById("aboutDialog");
+const aboutClose = document.getElementById("aboutClose");
+
+aboutTrigger.addEventListener("click", () => {
+  aboutDialog.hidden = false;
+});
+
+aboutClose.addEventListener("click", () => {
+  aboutDialog.hidden = true;
+});
+
+aboutDialog.addEventListener("click", (event) => {
+  if (event.target === aboutDialog) {
+    aboutDialog.hidden = true;
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    aboutDialog.hidden = true;
+  }
+});</script>
 </body>
 </html>
