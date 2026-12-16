@@ -952,8 +952,28 @@ function loadPrayerLocation() {
       const lat = position.coords.latitude;
       const lon = position.coords.longitude;
 
-      locationBox.textContent =
-        "📍 " + lat.toFixed(4) + ", " + lon.toFixed(4);
+      try {
+  const geoResponse = await fetch(
+    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=id`
+  );
+
+  const geo = await geoResponse.json();
+  const a = geo.address || {};
+
+  const wilayah = [
+    a.village || a.suburb || a.town || a.city_district,
+    a.city || a.county,
+    a.state
+  ].filter(Boolean).join(", ");
+
+  locationBox.textContent = wilayah
+    ? "📍 " + wilayah
+    : "📍 " + lat.toFixed(4) + ", " + lon.toFixed(4);
+
+} catch (error) {
+  locationBox.textContent =
+    "📍 " + lat.toFixed(4) + ", " + lon.toFixed(4);
+}
 
       try {
         const response = await fetch(
