@@ -716,6 +716,7 @@ const volume = document.getElementById("volume");
   const backToLive = document.getElementById("backToLive");
   const backupSrc = "https://res.cloudinary.com/nt4rhmeu/video/upload/v1797405703/backup-ibrahim.mp3..mp3";
 let usingBackup = false;
+  let tryingLive = false;
 const canvas = document.getElementById("spectrum");
 const ctx = canvas.getContext("2d");
 
@@ -810,6 +811,10 @@ button.addEventListener("click", async () => {
 });
 
 audio.addEventListener("playing", () => {
+  if (tryingLive) {
+  tryingLive = false;
+  usingBackup = false;
+  }
   button.textContent = "Ⅱ";
   message.textContent = usingBackup
   ? "Anda sedang mendengarkan audio cadangan Surah Ibrahim"
@@ -827,12 +832,15 @@ audio.addEventListener("waiting", () => {
 });
 
 
+
 audio.addEventListener("error", async () => {
   button.textContent = "▶";
 
-  if (!usingBackup) {
+  if (tryingLive || !usingBackup) {
+    tryingLive = false;
     usingBackup = true;
-    message.textContent = "Siaran langsung terputus. Memutar audio cadangan Surah Ibrahim...";
+
+    message.textContent = "Siaran langsung belum tersedia. Memutar audio cadangan Surah Ibrahim...";
 
     audio.src = backupSrc;
     audio.load();
@@ -841,28 +849,42 @@ audio.addEventListener("error", async () => {
       await audio.play();
     } catch (error) {
       message.textContent = "Audio cadangan gagal diputar. Tekan Play kembali.";
+      backToLive.hidden = false;
     }
   } else {
     message.textContent = "Audio cadangan tidak dapat diputar.";
+    backToLive.hidden = false;
   }
 });
+
   
-  backToLive.addEventListener("click", async () => {
-  usingBackup = false;
+  
+backToLive.addEventListener("click", async () => {
+  tryingLive = true;
   audio.pause();
   audio.src = "https://radio.alfatahdakwahtemboro.com/live.mp3";
   audio.load();
-  message.textContent = "Menghubungkan kembali ke siaran langsung...";
-  backToLive.hidden = true;
+
+  message.textContent = "Mencoba menghubungkan siaran langsung...";
 
   try {
     await audio.play();
   } catch (error) {
-    message.textContent = "Siaran langsung belum tersedia.";
+    tryingLive = false;
     usingBackup = true;
+    audio.src = backupSrc;
+    audio.load();
+
+    try {
+      await audio.play();
+    } catch (backupError) {
+      message.textContent = "Siaran langsung dan audio cadangan belum tersedia.";
+    }
+
     backToLive.hidden = false;
   }
 });
+
 
 
 // ===== JAM DIGITAL DAN TANGGAL =====
