@@ -649,7 +649,7 @@ footer {
     <canvas id="spectrum"></canvas>
     <button class="play" id="playButton" aria-label="Putar radio">▶</button>
     <div id="message">Tekan tombol untuk mendengarkan</div>
-
+<button id="backToLive" hidden>KEMBALI KE LIVE</button>
     <div class="volume">
       <label for="volume">Volume</label>
       <input id="volume" type="range" min="0" max="1" step="0.01" value="0.75">
@@ -713,6 +713,8 @@ const audio = document.getElementById("radio");
 const button = document.getElementById("playButton");
 const message = document.getElementById("message");
 const volume = document.getElementById("volume");
+  const backupSrc = "https://res.cloudinary.com/nt4rhmeu/video/upload/v1797405703/backup-ibrahim.mp3..mp3";
+let usingBackup = false;
 const canvas = document.getElementById("spectrum");
 const ctx = canvas.getContext("2d");
 
@@ -808,7 +810,9 @@ button.addEventListener("click", async () => {
 
 audio.addEventListener("playing", () => {
   button.textContent = "Ⅱ";
-  message.textContent = "Anda sedang mendengarkan siaran langsung";
+  message.textContent = usingBackup
+  ? "Anda sedang mendengarkan audio cadangan Surah Ibrahim"
+  : "Anda sedang mendengarkan siaran langsung";
 });
 
 audio.addEventListener("pause", () => {
@@ -820,12 +824,27 @@ audio.addEventListener("waiting", () => {
   message.textContent = "Menghubungkan kembali...";
 });
 
-audio.addEventListener("error", () => {
+
+audio.addEventListener("error", async () => {
   button.textContent = "▶";
-  const code = audio.error ? audio.error.code : 0;
-  console.error("Audio element error code:", code);
-  message.textContent = "Siaran tidak dapat diakses. Coba beberapa saat lagi..";
+
+  if (!usingBackup) {
+    usingBackup = true;
+    message.textContent = "Siaran langsung terputus. Memutar audio cadangan Surah Ibrahim...";
+
+    audio.src = backupSrc;
+    audio.load();
+
+    try {
+      await audio.play();
+    } catch (error) {
+      message.textContent = "Audio cadangan gagal diputar. Tekan Play kembali.";
+    }
+  } else {
+    message.textContent = "Audio cadangan tidak dapat diputar.";
+  }
 });
+
 
 // ===== JAM DIGITAL DAN TANGGAL =====
 
