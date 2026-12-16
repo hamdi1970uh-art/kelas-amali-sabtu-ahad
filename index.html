@@ -671,7 +671,34 @@ footer {
   </div>
 </div>
 </main>
+<!-- PANDUAN APLIKASI -->
+<div class="about-overlay" id="guideDialog" hidden>
+  <div class="about-card">
+    <button class="about-close" id="guideClose">×</button>
+    <h2 class="about-title">PANDUAN APLIKASI</h2>
+    <hr>
 
+    <div class="about-name">RADIO TABLIGH IJTIMA'IYAT</div>
+
+    <p><strong>1. Memutar Radio</strong><br>
+    Tekan tombol ▶ untuk mendengarkan siaran.</p>
+
+    <p><strong>2. Menghentikan Siaran</strong><br>
+    Tekan tombol ⏸ untuk menghentikan siaran.</p>
+
+    <p><strong>3. Mengatur Volume</strong><br>
+    Geser pengatur volume sesuai kenyamanan.</p>
+
+    <p><strong>4. Jadwal Sholat</strong><br>
+    Lihat jadwal sholat sesuai lokasi perangkat.</p>
+
+    <p><strong>5. Menutup Panduan</strong><br>
+    Tekan tombol × untuk kembali ke radio.</p>
+
+    <hr>
+    <p>Semoga bermanfaat. Selamat mendengarkan!</p>
+  </div>
+</div>
 <footer class="footer-watermark">
   @𝒊𝒕'𝒔𝑩𝑹'𝒔
 </footer>
@@ -902,6 +929,29 @@ aboutDialog.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     aboutDialog.hidden = true;
+  }
+});// ===== PANDUAN APLIKASI =====
+const guideTrigger = document.getElementById("guideTrigger");
+const guideDialog = document.getElementById("guideDialog");
+const guideClose = document.getElementById("guideClose");
+
+guideTrigger.addEventListener("click", () => {
+  guideDialog.hidden = false;
+});
+
+guideClose.addEventListener("click", () => {
+  guideDialog.hidden = true;
+});
+
+guideDialog.addEventListener("click", (event) => {
+  if (event.target === guideDialog) {
+    guideDialog.hidden = true;
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    guideDialog.hidden = true;
   }
 });</script>
 </body>
