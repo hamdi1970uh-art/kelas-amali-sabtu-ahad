@@ -575,6 +575,29 @@ footer {
 </head>
 
 <body>
+<!-- POPUP IZIN LOKASI -->
+<div class="about-overlay" id="locationDialog" hidden>
+  <div class="about-card">
+    <h2>IZIN AKSES LOKASI</h2>
+    <hr>
+    <p>
+      Radio Tabligh Ijtima'iyat ingin mengakses
+      lokasi perangkat Anda untuk menampilkan
+      nama wilayah dan jadwal sholat setempat.
+    </p>
+    <button id="allowLocation"
+      style="background:#0B3D30;color:white;padding:12px 20px;border:0;border-radius:10px;font-weight:bold;">
+      IZINKAN LOKASI
+    </button>
+    <p>
+      <button id="skipLocation"
+        style="background:transparent;color:#555;border:0;padding:10px;">
+        NANTI SAJA
+      </button>
+    </p>
+  </div>
+</div>
+  
 <header>
   <div class="logo-wrap">
   <img class="logo" src="logo.png" alt="Logo Al-Fatah">
@@ -966,7 +989,23 @@ function loadPrayerLocation() {
   );
 }
 
-loadPrayerLocation();
+// ===== POPUP IZIN LOKASI =====
+const locationDialog = document.getElementById("locationDialog");
+const allowLocation = document.getElementById("allowLocation");
+const skipLocation = document.getElementById("skipLocation");
+
+locationDialog.hidden = false;
+
+allowLocation.addEventListener("click", () => {
+  locationDialog.hidden = true;
+  loadPrayerLocation();
+});
+
+skipLocation.addEventListener("click", () => {
+  locationDialog.hidden = true;
+  document.getElementById("prayerLocation").textContent =
+    "Lokasi belum diaktifkan";
+});
     // ===== ABOUT ME =====
 const aboutTrigger = document.getElementById("aboutTrigger");
 const aboutDialog = document.getElementById("aboutDialog");
