@@ -713,6 +713,7 @@ const audio = document.getElementById("radio");
 const button = document.getElementById("playButton");
 const message = document.getElementById("message");
 const volume = document.getElementById("volume");
+  const backToLive = document.getElementById("backToLive");
   const backupSrc = "https://res.cloudinary.com/nt4rhmeu/video/upload/v1797405703/backup-ibrahim.mp3..mp3";
 let usingBackup = false;
 const canvas = document.getElementById("spectrum");
@@ -813,6 +814,7 @@ audio.addEventListener("playing", () => {
   message.textContent = usingBackup
   ? "Anda sedang mendengarkan audio cadangan Surah Ibrahim"
   : "Anda sedang mendengarkan siaran langsung";
+  backToLive.hidden = !usingBackup;
 });
 
 audio.addEventListener("pause", () => {
@@ -842,6 +844,23 @@ audio.addEventListener("error", async () => {
     }
   } else {
     message.textContent = "Audio cadangan tidak dapat diputar.";
+  }
+});
+  
+  backToLive.addEventListener("click", async () => {
+  usingBackup = false;
+  audio.pause();
+  audio.src = "https://radio.alfatahdakwahtemboro.com/live.mp3";
+  audio.load();
+  message.textContent = "Menghubungkan kembali ke siaran langsung...";
+  backToLive.hidden = true;
+
+  try {
+    await audio.play();
+  } catch (error) {
+    message.textContent = "Siaran langsung belum tersedia.";
+    usingBackup = true;
+    backToLive.hidden = false;
   }
 });
 
