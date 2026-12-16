@@ -824,7 +824,7 @@ audio.addEventListener("playing", () => {
 
 audio.addEventListener("pause", () => {
   button.textContent = "▶";
-  if (!audio.error) message.textContent = "Siaran dijeda";
+  if (!audio.error && !tryingLive) message.textContent = "Siaran dijeda";
 });
 
 audio.addEventListener("waiting", () => {
