@@ -673,6 +673,53 @@ function drawSpectrum() {
       ? Math.max(4, value * height * .88)
       : 3;
 
+const audio = document.getElementById("radio");
+const button = document.getElementById("playButton");
+const message = document.getElementById("message");
+const volume = document.getElementById("volume");
+const canvas = document.getElementById("spectrum");
+const ctx = canvas.getContext("2d");
+
+audio.volume = Number(volume.value || 0.75);
+audio.preload = "none";
+audio.playsInline = true;
+
+volume.addEventListener("input", () => {
+  audio.volume = Number(volume.value);
+});
+
+// Spectrum animasi mandiri agar tidak mengganggu audio.
+function drawSpectrum() {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+
+  if (!width || !height) {
+    requestAnimationFrame(drawSpectrum);
+    return;
+  }
+
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const pixelWidth = Math.floor(width * dpr);
+  const pixelHeight = Math.floor(height * dpr);
+
+  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
+  }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const count = 32;
+  const gap = 3;
+  const barWidth = Math.max(2, (width - gap * (count - 1)) / count);
+  const now = performance.now() / 260;
+
+  for (let i = 0; i < count; i++) {
+    const waveA = (Math.sin(now + i * 0.48) + 1) / 2;
+    const waveB = (Math.sin(now * 0.63 - i * 0.31) + 1) / 2;
+    const level = 0.16 + waveA * 0.48 + waveB * 0.25;
+    const barHeight = Math.max(4, level * height * 0.88);
     const x = i * (barWidth + gap);
     const y = (height - barHeight) / 2;
 
@@ -682,7 +729,13 @@ function drawSpectrum() {
 
     ctx.fillStyle = gradient;
     ctx.beginPath();
-    ctx.roundRect(x, y, barWidth, barHeight, barWidth / 2);
+
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(x, y, barWidth, barHeight, barWidth / 2);
+    } else {
+      ctx.rect(x, y, barWidth, barHeight);
+    }
+
     ctx.fill();
   }
 
@@ -698,13 +751,22 @@ button.addEventListener("click", async () => {
   }
 
   message.textContent = "Menghubungkan siaran...";
+  button.disabled = true;
 
   try {
-  await setupSpectrum();
-  await audio.play();
+    await audio.play();
   } catch (error) {
-    message.textContent = "Siaran gagal diputar. Periksa koneksi.";
-    console.error(error);
+    console.error("Radio playback error:", error);
+
+    const reason = error && error.name ? error.name : "UnknownError";
+
+    message.textContent = reason === "NotAllowedError"
+      ? "Pemutaran diblokir perangkat. Tekan Play kembali."
+      : "Siaran gagal diputar. Periksa koneksi.";
+
+    button.textContent = "▶";
+  } finally {
+    button.disabled = false;
   }
 });
 
@@ -715,7 +777,7 @@ audio.addEventListener("playing", () => {
 
 audio.addEventListener("pause", () => {
   button.textContent = "▶";
-  message.textContent = audio.ended ? "Siaran selesai" : "Siaran dijeda";
+  if (!audio.error) message.textContent = "Siaran dijeda";
 });
 
 audio.addEventListener("waiting", () => {
@@ -723,8 +785,12 @@ audio.addEventListener("waiting", () => {
 });
 
 audio.addEventListener("error", () => {
-  message.textContent = "Siaran sedang tidak tersedia";
+  button.textContent = "▶";
+  const code = audio.error ? audio.error.code : 0;
+  console.error("Audio element error code:", code);
+  message.textContent = "Siaran tidak dapat diakses. Coba beberapa saat lagi.";
 });
+
 // ===== JAM DIGITAL DAN TANGGAL =====
 
 function updatePrayerClock() {
