@@ -1072,6 +1072,13 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     guideDialog.hidden = true;
   }
-});</script>
+});// ===== SERVICE WORKER =====
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Aplikasi siap diinstal"))
+      .catch(error => console.log("Service Worker gagal:", error));
+  });
+}</script>
 </body>
 </html>
