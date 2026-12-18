@@ -1,9 +1,9 @@
 
 
 {
-  "name": "Radio Tabligh Ijtima'iyat Pusat",
-  "short_name": "Radio Tabligh",
-  "description": "Radio Tabligh Ijtima'iyat Pusat Al-Fatah Temboro",
+  "name": "Kelas Amali Sabtu Ahad",
+  "short_name": "Kelas Amali",
+  "description": "Kelas Amali Sabtu Ahad – Fiqih dan Tasawuf",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
