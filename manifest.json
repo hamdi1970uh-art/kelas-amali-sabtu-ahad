@@ -3,7 +3,7 @@
 {
   "name": "Kelas Amali Sabtu Ahad",
   "short_name": "Kelas Amali",
-  "description": "Kelas Amali Sabtu Ahad – Fiqih dan Tasawuf",
+  "description": "Kelas Amali Sabtu Ahad -Update app name and description. Fiqih dan Tasawuf",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
